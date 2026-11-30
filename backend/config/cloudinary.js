@@ -1,7 +1,7 @@
 import  cloudinaryPkg  from "cloudinary";
 import dotenv from "dotenv";
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const { v2: cloudinary } = cloudinaryPkg;
 
