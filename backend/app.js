@@ -7,7 +7,7 @@ import frameworkRouter from "./api/routes/framework.route.js";
 import productRoute from "./api/routes/product.routes.js";
 import complianceRouter from "./api/routes/compliance.routes.js";
 import cors from "cors";
-dotenv.config();
+dotenv.config({ quiet: true });
 const app = express();
 
 //  middleware:
