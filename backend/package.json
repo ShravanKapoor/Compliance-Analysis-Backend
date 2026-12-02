@@ -25,8 +25,8 @@
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
     "mongodb": "^7.1.1",
-    "mongoose": "^9.3.3",
-    "multer": "^2.1.1",
+    "mongoose": "^9.13.1",
+    "multer": "^2.5.0",
     "multer-storage-cloudinary": "^4.0.0",
     "zod": "^4.6.7"
   },
@@ -36,6 +36,12 @@
   "overrides": {
     "multer-storage-cloudinary": {
       "cloudinary": "$cloudinary"
+    },
+    "@qdrant/js-client-rest": {
+      "undici": "^7.30.3"
+    },
+    "nodemon": {
+      "minimatch": "^11.0.10"
     }
   }
 }
