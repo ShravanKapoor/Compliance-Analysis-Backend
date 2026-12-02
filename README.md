@@ -30,6 +30,21 @@ Never commit `.env`; it is ignored by `.gitignore`.
 
 In development the frontend's Vite server forwards `/api` requests to the backend on port 3000, so the app and the API share one origin and the login cookie works. To point it at another backend port, start Vite with `VITE_BACKEND_URL=http://localhost:4000 npm run dev`. In production, serve the built frontend (`npm run build`, output in `frontend/dist`) and the API from the same site, for example by routing `/api` to the backend. The login cookie is `SameSite=strict`, so a frontend on a different site can't sign in.
 
+## Deploying
+
+The backend serves the built frontend, so the whole app runs as **one web service** on one address (needed for the `SameSite=strict` login cookie). From the repository root:
+
+- **Build:** `npm run build`. Installs and builds the frontend, then installs the backend's production dependencies.
+- **Start:** `npm start`. Runs the backend, which serves the app and the API.
+- **Health check:** `GET /api/health` returns 200 once the database is connected, and 503 until then.
+- **Node:** 22 (see `.node-version`).
+
+Environment variables on the host: `NODE_ENV=production`, `MONGO_URL`, `JWT_SECRET`, `HUGGINGFACE_API_KEY`, plus the optional ones from `backend/.env.example`. The host sets `PORT`. `CLIENT_URL` isn't needed, because the app and the API share an origin.
+
+The database must accept connections from the host: add the host's outbound IP addresses to the Atlas IP Access List, or `0.0.0.0/0` if it has none (only with a strong database password).
+
+GitHub Actions (`.github/workflows/ci.yml`) runs the backend tests and the frontend lint and build on every push to `main` and every pull request.
+
 ## Frontend
 
 | Page | What it's for |

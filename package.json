@@ -1,0 +1,12 @@
+{
+  "name": "compliance-analysis",
+  "private": true,
+  "description": "Builds the frontend and runs the backend, which serves it. Used by the hosting platform.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm ci --prefix frontend && npm run build --prefix frontend && npm ci --omit=dev --prefix backend",
+    "start": "npm start --prefix backend"
+  }
+}
